@@ -62,7 +62,7 @@ The Products page picks the file up by itself.
 
 In `src/pages/privacy.astro`:
 
-1. Add `<h2 id="<slug>">App Name</h2>` and its list after the last app's section, before "How we use information". Cover each topic from step 1, including what the app does not do, if that is true.
+1. Add `<h2 id="<slug>">App Name</h2>` and its list after the last app's section, before "How we use information". Cover each topic from step 1, including what the app does not do, if that is true. For Google ads, say only whether they may be personalized and whether the app asks to track, then link to `#advertising`. That section covers consent, limited ads and what Google does for every app, so don't repeat it. An app that uses another ad network needs its own wording.
 2. If it is in development, say so and describe the release in the future tense, or describe the test version if people can already use it.
 3. Read the **whole** policy against the new app and fix anything that is no longer true. Check these every time:
    - "Information we collect" and "How we use information", including any new host the app contacts
