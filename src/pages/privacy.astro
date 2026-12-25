@@ -14,6 +14,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <ul>
       <li><strong>Information stored on your device</strong>: game progress, preferences, and settings. Unless an App explicitly states otherwise, this information is not transmitted to MCCA Ventures.</li>
       <li><strong>Advertising data</strong>, in Apps that show ads: Google and its advertising partners may process your IP address (which can indicate your approximate location), device identifiers, how you interact with ads, and diagnostic data.</li>
+      <li><strong>Download requests</strong>, in Apps that download content: the hosting provider receives your IP address and basic technical details, such as the App's version.</li>
       <li><strong>Messages you send us</strong>: your email address or other contact details you write from, and what you write, including any playtest notes you choose to share.</li>
     </ul>
 
@@ -37,8 +38,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <h2 id="snap-trivia">Snap Trivia</h2>
     <p>This game is still in development. When it is released:</p>
     <ul>
-      <li>Your answers, streaks, statistics, and settings will be stored on your device and in any device backup you make. They will not be sent to us. You can delete them in the game under Settings &gt; Reset progress.</li>
-      <li>The game will download new questions from storage hosted by Cloudflare, which receives your IP address as part of the request. The request does not include your answers or anything else about how you play.</li>
+      <li>Your answers, streaks, statistics, and settings will be stored on your device and in any device backup you make. They will not be sent to us. You can delete your answers, streaks, and statistics in the game under Settings &gt; Reset progress. Deleting the game also deletes its settings.</li>
+      <li>The game will download new questions from storage hosted by Cloudflare, which receives your IP address and basic technical details as part of the request. The request does not include your answers or anything else about how you play.</li>
       <li>If you turn on daily reminders, your device will schedule them. Nothing is sent to us.</li>
       <li>If you report a question, the game will open an email for you to send. It contains the question, its ID, and the game's version, along with what you write.</li>
       <li>The game will show ads from Google AdMob. Ads may be personalized, but only where the law and your choices allow it.</li>
@@ -50,7 +51,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <h2>How we use information</h2>
     <ul>
       <li>Operate our Apps</li>
-      <li>Show and measure advertisements, and prevent ad fraud</li>
+      <li>Show and measure advertisements, personalize them in Apps that offer it and where you allow it, and prevent ad fraud</li>
+      <li>Deliver new content to Apps that download it</li>
       <li>Answer your messages, and improve our Apps with the feedback you send us</li>
       <li>Comply with legal obligations</li>
     </ul>
@@ -67,10 +69,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </table>
 
     <h2>Advertising</h2>
-    <p>Some of our Apps show ads from Google AdMob. Non-personalized ads are not based on your past behavior, but Google still uses device identifiers and similar data to limit how often you see an ad, to measure ads, and to prevent fraud. An App that offers personalized ads asks for any permission that your device settings and applicable law require.</p>
+    <p>Some of our Apps show ads from Google AdMob. Non-personalized ads are not based on your past behavior, but Google still uses device identifiers and similar data to limit how often you see an ad, to measure ads, and to prevent fraud. Personalized ads may be based on your activity in this and other companies' apps and websites. Snap Trivia is the only one of our Apps planned to offer them. An App that offers personalized ads asks for any permission that your device settings and applicable law require.</p>
 
     <h2>Data sharing</h2>
-    <p>We do not sell your personal information for money. We share information only with the providers above, to operate the Apps, show ads, and answer messages, or when required by law. To show ads, Google may share limited data with its advertising partners. Where we ask for your choice about ads, the form lists them.</p>
+    <p>We do not sell your personal information for money. We share information only with the providers above, to operate the Apps, show ads, and answer messages, or when required by law. To show ads, Google may share data with its advertising partners. Where we ask for your choice about ads, the form lists them.</p>
 
     <h2>Data storage and retention</h2>
     <p>MCCA Ventures does not operate servers that store user accounts or personal information for our current Apps.</p>
@@ -78,6 +80,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <li>Information on your device stays there until you delete the App or, for a game you play in a web browser, until you clear the browser's data for that page.</li>
       <li>For Pinochle, Canasta, and Cribbage, statistics and settings in your iCloud account may remain there after you delete the App. Apple stores them in your account, and we cannot see or delete them. To delete your statistics from your iCloud account and your devices, use Statistics &gt; Delete statistics in the game before you delete it.</li>
       <li>Advertising data is kept by Google under its own retention policies.</li>
+      <li>Data about download requests is kept by Cloudflare under its own retention policies.</li>
       <li>We keep messages and feedback you send us only as long as we need them to answer you, to improve our Apps, or to meet legal obligations.</li>
     </ul>
 
@@ -87,7 +90,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <h2>Europe and the United Kingdom</h2>
     <p>If you are in the European Economic Area, the United Kingdom, or Switzerland:</p>
     <ul>
-      <li><strong>Legal bases.</strong> We rely on your consent for advertising that needs it. We rely on our legitimate interests to deliver limited ads, prevent fraud, host this website, answer your messages, and use the feedback you send us, and on legal obligations where they apply. Withdrawing consent does not affect what happened before.</li>
+      <li><strong>Legal bases.</strong> We rely on your consent for advertising that needs it. We rely on our legitimate interests to deliver limited ads, prevent fraud, host this website and the content our Apps download, answer your messages, and use the feedback you send us, and on legal obligations where they apply. Withdrawing consent does not affect what happened before.</li>
       <li><strong>International transfers.</strong> Our providers may process information in the United States and other countries. They describe the safeguards they use in their privacy policies linked above. Google also explains its <a href="https://policies.google.com/privacy/frameworks">legal frameworks for data transfers</a>.</li>
       <li><strong>Complaints.</strong> You can complain to the data protection authority where you live.</li>
     </ul>

@@ -15,6 +15,14 @@ An app appears in three places, and they must agree:
 
 `<slug>` is the app's name in lowercase with hyphens, such as `snap-trivia`. Use the same one everywhere. App Store listings can link to `/support/#<slug>`, so don't change it after release.
 
+### Apps that were here before this skill
+
+Keep their ids, because other pages may link to them:
+
+- Pinochle, Canasta and Cribbage share one privacy section, `card-games`. Split it only if the games start to differ. If a change affects one game, say which.
+- We Live on an Island uses `island`.
+- None of the four has a support section. Add one when you update or release the app.
+
 ## 1. Find out what the app does
 
 Read the app's code if you can reach it: dependencies, `PrivacyInfo.xcprivacy`, `Info.plist`, entitlements, network calls and the settings screen. Otherwise ask the owner. **Never guess a privacy statement or copy one from another app without checking it.**
@@ -57,10 +65,11 @@ In `src/pages/privacy.astro`:
 1. Add `<h2 id="<slug>">App Name</h2>` and its list after the last app's section, before "How we use information". Cover each topic from step 1, including what the app does not do, if that is true.
 2. If it is in development, say so and describe the release in the future tense, or describe the test version if people can already use it.
 3. Read the **whole** policy against the new app and fix anything that is no longer true. Check these every time:
-   - "Information we collect" and "How we use information"
+   - "Information we collect" and "How we use information", including any new host the app contacts
    - the "Third-party services" table: add new services and add the app to the rows it uses
-   - "Advertising", "Data sharing" and "Data storage and retention"
-   - "Europe and the United Kingdom", if the app adds a new use of data
+   - "Advertising" and "Data sharing", especially if the app has personalized ads or tracking
+   - "Data storage and retention", including data that providers keep
+   - "Europe and the United Kingdom": each use of data needs a legal basis
    - "Children's privacy"
 4. Don't change what the policy says about other apps.
 5. Set "Last updated" to today.
@@ -74,8 +83,9 @@ In `src/pages/support.astro`, add `<h2 id="<slug>">App Name</h2>` with an `<h3>`
 ```sh
 npm ci
 npm run build
-npm run preview
 ```
+
+Then run `npm run preview` in the background, because it keeps running, and stop it when you finish.
 
 - Open `/products/`, `/privacy/#<slug>` and `/support/#<slug>` at phone width (390 px) and desktop width. Look for a missing icon, sideways scrolling and words run together beside links.
 - Search for the app's old name if it was renamed: `grep -rn "Old Name" src`.
@@ -90,4 +100,8 @@ Work on a branch. **Merging to `main` publishes the site**, so leave merging to 
 
 ## When an app is released
 
-Set `status: live` and `appStoreUrl`, rewrite its privacy section in the present tense from what the released version does, and update the date.
+1. Repeat step 1 against the released version. Plans change.
+2. Set `status: live` and `appStoreUrl`, and replace a stand-in icon with the real one.
+3. Rewrite its privacy section in the present tense, then repeat the whole-policy check in step 3 and update the date.
+4. Check its support answers, or add its section if it has none.
+5. Repeat steps 5 and 6.
