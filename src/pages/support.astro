@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Support — MCCA Ventures">
+  <article class="support">
+    <h1>Support</h1>
+    <p>Need help with one of our apps? Email <a href="mailto:mccaventures@gmail.com">mccaventures@gmail.com</a>. Please tell us which app it is, the app's version, and which device you use.</p>
+
+    <h2>Seen an ad that doesn't belong?</h2>
+    <p>Email us a screenshot, the name of the app, and roughly when you saw it, so we can look into blocking it.</p>
+
+    <h2 id="trivia">Trivia</h2>
+    <h3>A question is wrong</h3>
+    <p>Answer the question, then tap Report below the explanation. That gives us its ID so we can check it.</p>
+    <h3>Does it work offline?</h3>
+    <p>Yes. New questions download when you're online. You can play the ones you have without a connection.</p>
+    <h3>My day streak reset</h3>
+    <p>A day counts when you finish a round or answer ten questions. The streak ends once a full day passes without either.</p>
+    <h3>Can I move my progress to a new device?</h3>
+    <p>Progress is stored on your device. Restoring the new device from a backup of the old one should bring it across. Deleting the app deletes your progress.</p>
+  </article>
+</BaseLayout>
+
+<style>
+  .support {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: var(--space-lg) var(--space-md);
+    line-height: 1.7;
+  }
+</style>
