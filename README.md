@@ -29,9 +29,9 @@ The custom domain `mccaventures.com` is configured via `public/CNAME`. At the do
 185.199.111.153
 ```
 
-## Adding a product
+## Adding an app
 
-Add a new Markdown file to `src/content/products/` with frontmatter fields
-`name`, `tagline`, `status` (`live` or `in-development`), `icon`
-(image path or `null`), and `appStoreUrl` (URL or `null`). The Products page
-grid picks it up automatically — no code changes needed.
+An app needs a product card, a privacy policy section and a support section.
+Follow [`.agents/skills/add-app/SKILL.md`](.agents/skills/add-app/SKILL.md), or
+ask a coding agent to "add an app": Claude Code finds the same file through
+`.claude/skills/`.
