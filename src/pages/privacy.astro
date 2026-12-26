@@ -1,174 +1,373 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PolicyTopic from '../components/PolicyTopic.astro';
+import AppPolicy from '../components/AppPolicy.astro';
+import { getProducts } from '../lib/products';
+
+const products = await getProducts();
+
+// Apps that share one section. Every other app's section id is its product id.
+const sharedSections: Record<string, string> = {
+  pinochle: 'card-games',
+  canasta: 'card-games',
+  cribbage: 'card-games',
+};
+
+const picker = products.map(({ id, data }) => ({
+  section: sharedSections[id] ?? id,
+  name: data.name.split(' | ')[0],
+  icon: data.icon,
+}));
+
+function colorOf(id: string) {
+  const product = products.find((p) => p.id === id);
+  if (!product) throw new Error(`No product "${id}" for its privacy section`);
+  return product.data.color;
+}
 ---
 <BaseLayout title="Privacy Policy — MCCA Ventures">
-  <article class="policy">
+  <div class="page-intro">
     <h1>Privacy policy</h1>
     <p class="updated">Last updated: December 26, 2026</p>
 
-    <h2>Introduction</h2>
-    <p>This Privacy Policy describes how MCCA Ventures ("we", "us", or "our") handles information in connection with our mobile applications ("Apps") and this website. We are responsible for the processing described here. You can reach us at <a href="mailto:mccaventures@gmail.com">mccaventures@gmail.com</a>.</p>
+    <div class="find-app">
+      <p>This page starts with what applies to all apps. Privacy details for each app are below that section.</p>
+      <a class="button" href="#your-app">Go to your app</a>
+    </div>
+  </div>
 
-    <h2>Information we collect</h2>
-    <p>Our Apps do not require user accounts, and we do not ask for your name or contact details. What is collected depends on the App:</p>
-    <ul>
-      <li><strong>Information stored on your device</strong>: game progress, preferences, and settings. Unless an App explicitly states otherwise, this information is not transmitted to MCCA Ventures.</li>
-      <li><strong>Advertising data</strong>, in Apps that show ads: Google and its advertising partners may process your IP address (which can indicate your approximate location), device identifiers, how you interact with the App and its ads, and diagnostic and performance data.</li>
-      <li><strong>Download requests</strong>, in Apps that download content: the hosting provider receives your IP address and basic technical details, such as the App's version.</li>
-      <li><strong>Anonymous votes</strong>, in Off the Fence: which side of a poll was picked, without anything that identifies you. See <a href="#off-the-fence">Off the Fence</a>.</li>
-      <li><strong>Messages you send us</strong>: your email address or other contact details you write from, and what you write, including any playtest notes you choose to share.</li>
+  <section class="all-apps">
+    <h2 id="all-apps">All apps</h2>
+    <p class="lead">This section applies to all of our apps. If the section for your app says something different, that section applies instead.</p>
+
+    <PolicyTopic id="introduction" title="Introduction">
+      <p>This Privacy Policy describes how MCCA Ventures ("we", "us", or "our") handles information in connection with our mobile applications ("Apps") and this website. We are responsible for the processing described here. You can reach us at <a href="mailto:mccaventures@gmail.com">mccaventures@gmail.com</a>.</p>
+    </PolicyTopic>
+
+    <PolicyTopic id="information-we-collect" title="Information we collect">
+      <p>Our Apps do not require user accounts, and we do not ask for your name or contact details. What is collected depends on the App. The section for each App describes anything it collects beyond this list:</p>
+      <ul>
+        <li><strong>Information stored on your device</strong>: game progress, preferences, and settings. Unless an App explicitly states otherwise, this information is not transmitted to MCCA Ventures.</li>
+        <li><strong>Advertising data</strong>, in Apps that show ads: Google and its advertising partners may process your IP address (which can indicate your approximate location), device identifiers, how you interact with the App and its ads, and diagnostic and performance data.</li>
+        <li><strong>Download requests</strong>, in Apps that download content: the hosting provider receives your IP address and basic technical details, such as the App's version.</li>
+        <li><strong>Messages you send us</strong>: your email address or other contact details you write from, and what you write or include.</li>
+      </ul>
+    </PolicyTopic>
+
+    <PolicyTopic id="how-we-use-information" title="How we use information">
+      <ul>
+        <li>Operate our Apps</li>
+        <li>Show and measure advertisements, personalize them in Apps that offer it unless you have refused where we ask, and prevent ad fraud</li>
+        <li>Deliver new content to Apps that download it</li>
+        <li>Answer your messages, and improve our Apps with the feedback you send us</li>
+        <li>Comply with legal obligations</li>
+      </ul>
+    </PolicyTopic>
+
+    <PolicyTopic id="third-party-services" title="Third-party services">
+      <p>Not every App uses every service.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Third-party services">
+        <table>
+          <thead>
+            <tr><th scope="col">Service</th><th scope="col">Used by</th><th scope="col">Purpose</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Google AdMob</th><td>Apps that show ads</td><td>Advertising and, where required, asking for your consent. See <a href="#advertising">Advertising</a>.</td></tr>
+            <tr><th scope="row">Apple App Store and iCloud</th><td>All Apps; iCloud only in some</td><td>App distribution, In‑App Purchases, and syncing through your own iCloud account. We do not receive or store your payment card information. See <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>.</td></tr>
+            <tr><th scope="row">Cloudflare</th><td>Apps that download content or send data to our server</td><td>Hosting the content that Apps download, and our server. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's Privacy Policy</a>.</td></tr>
+            <tr><th scope="row">Google Gmail</th><td>Messages you send us</td><td>Receiving and answering email. See <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</td></tr>
+            <tr><th scope="row">GitHub Pages</th><td>This website</td><td>Hosting. GitHub may log visitors' IP addresses for security. This website does not use analytics or advertising. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's Privacy Statement</a>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </PolicyTopic>
+
+    <PolicyTopic id="advertising" title="Advertising">
+      <p>Some of our Apps show ads from Google AdMob. This applies to all of them. Each App's section says whether its ads may be personalized.</p>
+      <ul>
+        <li><strong>What Google does with data.</strong> Google explains <a href="https://policies.google.com/technologies/partner-sites">how it uses information from apps that use its services</a> and <a href="https://policies.google.com/technologies/ads">how it uses data in advertising</a>.</li>
+        <li><strong>Personalized ads</strong> may be based on your activity in this and other companies' apps and websites. <strong>Non-personalized ads</strong> are not based on your past behavior, but Google still uses device identifiers and similar data to limit how often you see an ad, to measure ads, and to prevent fraud.</li>
+        <li><strong>Consent.</strong> In the European Economic Area, the United Kingdom, and Switzerland, and anywhere else the law requires it, we ask for your choice before loading ads. To find out whether to ask, the App contacts Google when it starts. If we asked for your choice, you can change it in the App under Settings &gt; Ad privacy choices. It is stored on your device.</li>
+        <li><strong>US states.</strong> In US states whose privacy laws give you the right, you can opt out of personalized ads, and of the sale or sharing of your data for them, at any time in the App under Settings &gt; Ad privacy choices. We do not ask first. Your choice is stored on your device, and you may still see non-personalized ads.</li>
+        <li><strong>If you refuse consent</strong>, you may still see non-personalized ads or <a href="https://support.google.com/admob/answer/10105530">limited ads</a>, depending on what you refused. Limited ads are not personalized, but Google still uses data such as your IP address to deliver them and may use data to prevent fraud.</li>
+        <li><strong>Tracking.</strong> An App that wants to track you across other companies' apps and websites asks first, using Apple's prompt. If you refuse, Google does not receive your device's advertising identifier. Ads may still be personalized in other ways, for example from your activity in our Apps, unless you refused that in the consent form. You can change your answer to Apple's prompt in your device's Settings &gt; Privacy &amp; Security &gt; Tracking.</li>
+      </ul>
+    </PolicyTopic>
+
+    <PolicyTopic id="data-sharing" title="Data sharing">
+      <p>We do not sell your personal information for money. We share information only with the providers above, to operate the Apps, show ads, and answer messages, or when required by law. To show ads, Google may share data with its advertising partners. Where we ask for your choice about ads, the form lists them.</p>
+    </PolicyTopic>
+
+    <PolicyTopic id="data-storage-and-retention" title="Data storage and retention">
+      <p>MCCA Ventures does not operate servers that store user accounts or information that identifies you. If an App sends anything to our server, its section says what is stored and for how long.</p>
+      <ul>
+        <li>Information on your device stays there until you delete the App or, for a game you play in a web browser, until you clear the browser's data for that page.</li>
+        <li>Advertising data is kept by Google under its own retention policies.</li>
+        <li>Data about requests to Cloudflare is kept by Cloudflare under its own retention policies.</li>
+        <li>We keep messages and feedback you send us only as long as we need them to answer you, to improve our Apps, or to meet legal obligations.</li>
+      </ul>
+    </PolicyTopic>
+
+    <PolicyTopic id="your-rights" title="Your rights">
+      <p>Depending on your location, you may have the right to access, correct, delete, or receive a copy of personal information about you, to object to or restrict its use, and to withdraw consent at any time. To use these rights, contact <a href="mailto:mccaventures@gmail.com">mccaventures@gmail.com</a>. Because we do not maintain user accounts, we may not be able to match data held by our providers to a particular person.</p>
+    </PolicyTopic>
+
+    <PolicyTopic id="europe-and-the-united-kingdom" title="Europe and the United Kingdom">
+      <p>If you are in the European Economic Area, the United Kingdom, or Switzerland:</p>
+      <ul>
+        <li><strong>Legal bases.</strong> We rely on your consent for advertising that needs it. We rely on our legitimate interests to deliver limited ads, prevent fraud, host this website and the content our Apps download, answer your messages, and use the feedback you send us, and on legal obligations where they apply. Withdrawing consent does not affect what happened before.</li>
+        <li><strong>International transfers.</strong> Our providers may process information in the United States and other countries. They describe the safeguards they use in their privacy policies linked above. Google also explains its <a href="https://policies.google.com/privacy/frameworks">legal frameworks for data transfers</a>.</li>
+        <li><strong>Complaints.</strong> You can complain to the data protection authority where you live.</li>
+      </ul>
+    </PolicyTopic>
+
+    <PolicyTopic id="do-not-track" title="Do Not Track">
+      <p>This website does not track you. Our Apps and this website do not respond to Do Not Track signals.</p>
+    </PolicyTopic>
+
+    <PolicyTopic id="childrens-privacy" title="Children's privacy">
+      <p>Our Apps are not directed to children under 13 and we do not knowingly collect personal information from children under 13.</p>
+    </PolicyTopic>
+
+    <PolicyTopic id="changes" title="Changes">
+      <p>We may update this Privacy Policy from time to time. Changes will be posted on this page with an updated revision date.</p>
+    </PolicyTopic>
+
+    <PolicyTopic id="contact-us" title="Contact us">
+      <p>Questions? Email <a href="mailto:mccaventures@gmail.com">mccaventures@gmail.com</a>.</p>
+    </PolicyTopic>
+  </section>
+
+  <section class="your-app" id="your-app">
+    <h2>Your app</h2>
+    <p class="lead">Choose an app to see its privacy details.</p>
+    <ul class="picker">
+      {picker.map((app) => (
+        <li>
+          <a href={`#${app.section}`} data-section={app.section}>
+            {app.icon ? <img src={app.icon} alt="" width="96" height="96" /> : <span class="no-icon" />}
+            {app.name}
+          </a>
+        </li>
+      ))}
     </ul>
+  </section>
 
-    <h2 id="card-games">Pinochle, Canasta, and Cribbage</h2>
-    <p>These games are still in development. This section describes the versions we are preparing for release.</p>
-    <ul>
-      <li>These games do not include third-party analytics or crash reporting services. Google's ad software collects the advertising data described above. Apple may give us crash reports and usage statistics if you chose to share them with app developers.</li>
-      <li>Saved games are stored on your device and in any device backup you make. Statistics and settings are also stored in your own iCloud account if you use iCloud, so that your devices share them. We cannot see them.</li>
-      <li>Ads may be personalized, and after you have finished a few hands a game may ask to track you. If you refuse, the game works the same and Google does not receive your device's advertising identifier. See <a href="#advertising">Advertising</a>.</li>
-      <li>Buying "Remove ads" stops ads in that game.</li>
-    </ul>
+  {/* Without JavaScript, every app's section shows and the picker links jump to it. */}
+  <div id="app-policies">
+    <AppPolicy id="card-games" title="Pinochle, Canasta, and Cribbage" color={colorOf('pinochle')}>
+      <p>These games are still in development. This section describes the versions we are preparing for release.</p>
+      <ul>
+        <li>These games do not include third-party analytics or crash reporting services. Google's ad software collects the advertising data described above. Apple may give us crash reports and usage statistics if you chose to share them with app developers.</li>
+        <li>Saved games are stored on your device and in any device backup you make. Statistics and settings are also stored in your own iCloud account if you use iCloud, so that your devices share them. We cannot see them.</li>
+        <li>Statistics and settings in your iCloud account may remain there after you delete the game. Apple stores them in your account, and we cannot see or delete them. To delete your statistics from your iCloud account and your devices, use Statistics &gt; Delete statistics in the game before you delete it.</li>
+        <li>Ads may be personalized, and after you have finished a few hands a game may ask to track you. If you refuse, the game works the same and Google does not receive your device's advertising identifier. See <a href="#advertising">Advertising</a>.</li>
+        <li>Buying "Remove ads" stops ads in that game.</li>
+      </ul>
+    </AppPolicy>
 
-    <h2 id="off-the-fence">Off the Fence</h2>
-    <p>Off the Fence is still in development. This section describes the version we are preparing for release.</p>
-    <ul>
-      <li>Your picks, statistics, settings, unlocked decks, and any polls you write are stored on your device and in any device backup you make. Apart from the votes described next, they are not sent to us.</li>
-      <li>When you answer a poll, the app sends your vote to our server, which is hosted by Cloudflare: which poll it was, which side you picked, and a random number that stops the same vote from being counted twice. It does not send your name, an account, or a device identifier, and we cannot tell which votes are yours. We delete the individual votes after about 30 days, with backup copies expiring shortly after, and keep only each poll's totals. Polls you write are never sent.</li>
-      <li>The app also asks our server for vote totals and downloads new polls from storage hosted by Cloudflare. Cloudflare receives your IP address and basic technical details with every request. Our server uses the IP address briefly to limit how many requests it accepts, and does not store it.</li>
-      <li>A percentage shown with a number of votes comes from votes cast in the app. "Estimated split" is our own estimate, not other people's votes.</li>
-      <li>If you turn on daily reminders, your device schedules them. Nothing is sent to us.</li>
-      <li>When you share a poll, the app makes an image and hands it to the iOS share sheet. You choose where it goes.</li>
-      <li>It shows ads from Google AdMob, which collects the advertising data described above. It does not include other third-party analytics or crash reporting services. Apple may give us crash reports and usage statistics if you chose to share them with app developers.</li>
-      <li>Ads may be personalized, and after you have voted on a few polls the app may ask to track you. If you refuse, the app works the same and Google does not receive your device's advertising identifier. See <a href="#advertising">Advertising</a>.</li>
-    </ul>
+    <AppPolicy id="off-the-fence" title="Off the Fence" color={colorOf('off-the-fence')}>
+      <p>Off the Fence is still in development. This section describes the version we are preparing for release.</p>
+      <ul>
+        <li>Your picks, statistics, settings, unlocked decks, and any polls you write are stored on your device and in any device backup you make. Apart from the votes described next, they are not sent to us.</li>
+        <li>When you answer a poll, the app sends your vote to our server, which is hosted by Cloudflare: which poll it was, which side you picked, and a random number that stops the same vote from being counted twice. It does not send your name, an account, or a device identifier, and we cannot tell which votes are yours. We delete the individual votes after about 30 days, with backup copies expiring shortly after, and keep only each poll's totals. Polls you write are never sent.</li>
+        <li>We use votes to count how people answered each poll. Because votes are not linked to you, we cannot find or delete yours on request. In the European Economic Area, the United Kingdom, and Switzerland, we rely on our legitimate interests to count votes and protect the server that does so.</li>
+        <li>The app also asks our server for vote totals and downloads new polls from storage hosted by Cloudflare. Cloudflare receives your IP address and basic technical details with every request. Our server uses the IP address briefly to limit how many requests it accepts, and does not store it.</li>
+        <li>A percentage shown with a number of votes comes from votes cast in the app. "Estimated split" is our own estimate, not other people's votes.</li>
+        <li>If you turn on daily reminders, your device schedules them. Nothing is sent to us.</li>
+        <li>When you share a poll, the app makes an image and hands it to the iOS share sheet. You choose where it goes.</li>
+        <li>It shows ads from Google AdMob, which collects the advertising data described above. It does not include other third-party analytics or crash reporting services. Apple may give us crash reports and usage statistics if you chose to share them with app developers.</li>
+        <li>Ads may be personalized, and after you have voted on a few polls the app may ask to track you. If you refuse, the app works the same and Google does not receive your device's advertising identifier. See <a href="#advertising">Advertising</a>.</li>
+      </ul>
+    </AppPolicy>
 
-    <h2 id="island">Easy Island</h2>
-    <p>This game is still in development, and its test version runs in your web browser. In this version:</p>
-    <ul>
-      <li>It does not include ads, purchases, or third-party analytics or crash reporting services, and it does not send us any information. The service that hosts the test version may log your IP address.</li>
-      <li>Your islands and settings are stored on your device, in your browser.</li>
-      <li>The game can put together playtest notes: how long you spent on each island, what you built and when in the game, where you stopped, and your answers to a few optional questions. They stay on your device. We see them only if you copy them and send them to us.</li>
-    </ul>
+    <AppPolicy id="island" title="Easy Island" color={colorOf('island')}>
+      <p>This game is still in development, and its test version runs in your web browser. In this version:</p>
+      <ul>
+        <li>It does not include ads, purchases, or third-party analytics or crash reporting services, and it does not send us any information. The service that hosts the test version may log your IP address.</li>
+        <li>Your islands and settings are stored on your device, in your browser.</li>
+        <li>The game can put together playtest notes: how long you spent on each island, what you built and when in the game, where you stopped, and your answers to a few optional questions. They stay on your device. We see them only if you copy them and send them to us.</li>
+      </ul>
+    </AppPolicy>
 
-    <h2 id="snap-trivia">Snap Trivia</h2>
-    <p>This game is still in development. When it is released:</p>
-    <ul>
-      <li>Your answers, streaks, statistics, and settings will be stored on your device and in any device backup you make. They will not be sent to us. You can delete your answers, streaks, and statistics in the game under Settings &gt; Reset progress. Deleting the game also deletes its settings.</li>
-      <li>The game will download new questions from storage hosted by Cloudflare, which receives your IP address and basic technical details as part of the request. The request does not include your answers or anything else about how you play.</li>
-      <li>If you turn on daily reminders, your device will schedule them. Nothing is sent to us.</li>
-      <li>If you report a question, the game will open an email for you to send. It contains the question, its ID, and the game's version, along with what you write.</li>
-      <li>Ads may be personalized, and after you have played for a while the game may ask to track you. If you say no, the game works the same. See <a href="#advertising">Advertising</a>.</li>
-      <li>It will not include third-party analytics or crash reporting services beyond the diagnostic data that Google's ad software collects. Apple may give us crash reports and usage statistics if you chose to share them with app developers.</li>
-    </ul>
+    <AppPolicy id="snap-trivia" title="Snap Trivia" color={colorOf('snap-trivia')}>
+      <p>This game is still in development. When it is released:</p>
+      <ul>
+        <li>Your answers, streaks, statistics, and settings will be stored on your device and in any device backup you make. They will not be sent to us. You can delete your answers, streaks, and statistics in the game under Settings &gt; Reset progress. Deleting the game also deletes its settings.</li>
+        <li>The game will download new questions from storage hosted by Cloudflare, which receives your IP address and basic technical details as part of the request. The request does not include your answers or anything else about how you play.</li>
+        <li>If you turn on daily reminders, your device will schedule them. Nothing is sent to us.</li>
+        <li>If you report a question, the game will open an email for you to send. It contains the question, its ID, and the game's version, along with what you write.</li>
+        <li>Ads may be personalized, and after you have played for a while the game may ask to track you. If you say no, the game works the same. See <a href="#advertising">Advertising</a>.</li>
+        <li>It will not include third-party analytics or crash reporting services beyond the diagnostic data that Google's ad software collects. Apple may give us crash reports and usage statistics if you chose to share them with app developers.</li>
+      </ul>
+    </AppPolicy>
 
-    <h2 id="blackjack-trainer">HouseEdge | Blackjack Trainer</h2>
-    <p>This app is still in development. In the current development version:</p>
-    <ul>
-      <li>Your statistics, the hands you missed, and your settings are stored on your device and in any device backup you make. They are not sent to us. You can delete your statistics and missed hands in the app under Settings &gt; Reset stats. Deleting the app also deletes its settings.</li>
-      <li>It does not connect to the internet, and it does not include ads, purchases, or third-party analytics or crash reporting services.</li>
-      <li>No real or virtual money is involved.</li>
-    </ul>
-    <p>We plan to add ads and a purchase that removes them. We will update this section before releasing a version that has them.</p>
+    <AppPolicy id="blackjack-trainer" title="HouseEdge | Blackjack Trainer" color={colorOf('blackjack-trainer')}>
+      <p>This app is still in development. In the current development version:</p>
+      <ul>
+        <li>Your statistics, the hands you missed, and your settings are stored on your device and in any device backup you make. They are not sent to us. You can delete your statistics and missed hands in the app under Settings &gt; Reset stats. Deleting the app also deletes its settings.</li>
+        <li>It does not connect to the internet, and it does not include ads, purchases, or third-party analytics or crash reporting services.</li>
+        <li>No real or virtual money is involved.</li>
+      </ul>
+      <p>We plan to add ads and a purchase that removes them. We will update this section before releasing a version that has them.</p>
+    </AppPolicy>
 
-    <h2 id="world-explorer">World Explorer</h2>
-    <p>World Explorer has its own <a href="https://world-explorer.app/privacy">privacy policy</a>, which covers its website and its app. It applies to World Explorer instead of this one.</p>
+    <AppPolicy id="world-explorer" title="World Explorer" color={colorOf('world-explorer')}>
+      <p>World Explorer has its own <a href="https://world-explorer.app/privacy">privacy policy</a>, which covers its website and its app. It applies to World Explorer instead of this one.</p>
+    </AppPolicy>
 
-    <h2 id="anonymous">Anonymous</h2>
-    <p>This app is still in development and is not available yet. It will have its own privacy policy, which we will publish and link here before the app is released.</p>
+    <AppPolicy id="anonymous" title="Anonymous" color={colorOf('anonymous')}>
+      <p>This app is still in development and is not available yet. It will have its own privacy policy, which we will publish and link here before the app is released.</p>
+    </AppPolicy>
+  </div>
 
-    <h2>How we use information</h2>
-    <ul>
-      <li>Operate our Apps, including counting votes in Off the Fence</li>
-      <li>Show and measure advertisements, personalize them in Apps that offer it unless you have refused where we ask, and prevent ad fraud</li>
-      <li>Deliver new content to Apps that download it</li>
-      <li>Answer your messages, and improve our Apps with the feedback you send us</li>
-      <li>Comply with legal obligations</li>
-    </ul>
+  <script is:inline>
+    (() => {
+      const sections = [...document.querySelectorAll('#app-policies > section')];
+      const links = [...document.querySelectorAll('.picker a')];
+      const fromHash = () => sections.find((s) => s.id === location.hash.slice(1));
 
-    <h2>Third-party services</h2>
-    <p>Not every App uses every service.</p>
-    <table>
-      <tr><th>Service</th><th>Used by</th><th>Purpose</th></tr>
-      <tr><td>Google AdMob</td><td>Apps that show ads, including Pinochle, Canasta, Cribbage, Off the Fence, and Snap Trivia</td><td>Advertising and, where required, asking for your consent. See <a href="#advertising">Advertising</a>.</td></tr>
-      <tr><td>Apple App Store and iCloud</td><td>All Apps; iCloud only in some</td><td>App distribution, In‑App Purchases, and syncing through your own iCloud account. We do not receive or store your payment card information. See <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>.</td></tr>
-      <tr><td>Cloudflare</td><td>Off the Fence and Snap Trivia</td><td>Hosting poll and question downloads, and the server that counts votes in Off the Fence. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's Privacy Policy</a>.</td></tr>
-      <tr><td>Google Gmail</td><td>Messages you send us</td><td>Receiving and answering email. See <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</td></tr>
-      <tr><td>GitHub Pages</td><td>This website</td><td>Hosting. GitHub may log visitors' IP addresses for security. This website does not use analytics or advertising. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's Privacy Statement</a>.</td></tr>
-    </table>
+      function show(section) {
+        for (const s of sections) {
+          // "until-found" lets the browser's find-in-page reach hidden sections.
+          if (s === section) s.removeAttribute('hidden');
+          else s.setAttribute('hidden', 'until-found');
+        }
+        for (const a of links) {
+          if (a.dataset.section === section.id) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        }
+      }
 
-    <h2 id="advertising">Advertising</h2>
-    <p>Some of our Apps show ads from Google AdMob. This applies to all of them. Each App's section says whether its ads may be personalized.</p>
-    <ul>
-      <li><strong>What Google does with data.</strong> Google explains <a href="https://policies.google.com/technologies/partner-sites">how it uses information from apps that use its services</a> and <a href="https://policies.google.com/technologies/ads">how it uses data in advertising</a>.</li>
-      <li><strong>Personalized ads</strong> may be based on your activity in this and other companies' apps and websites. <strong>Non-personalized ads</strong> are not based on your past behavior, but Google still uses device identifiers and similar data to limit how often you see an ad, to measure ads, and to prevent fraud.</li>
-      <li><strong>Consent.</strong> In the European Economic Area, the United Kingdom, and Switzerland, and anywhere else the law requires it, we ask for your choice before loading ads. To find out whether to ask, the App contacts Google when it starts. If we asked for your choice, you can change it in the App under Settings &gt; Ad privacy choices. It is stored on your device.</li>
-      <li><strong>US states.</strong> In US states whose privacy laws give you the right, you can opt out of personalized ads, and of the sale or sharing of your data for them, at any time in the App under Settings &gt; Ad privacy choices. We do not ask first. Your choice is stored on your device, and you may still see non-personalized ads.</li>
-      <li><strong>If you refuse consent</strong>, you may still see non-personalized ads or <a href="https://support.google.com/admob/answer/10105530">limited ads</a>, depending on what you refused. Limited ads are not personalized, but Google still uses data such as your IP address to deliver them and may use data to prevent fraud.</li>
-      <li><strong>Tracking.</strong> An App that wants to track you across other companies' apps and websites asks first, using Apple's prompt. If you refuse, Google does not receive your device's advertising identifier. Ads may still be personalized in other ways, for example from your activity in our Apps, unless you refused that in the consent form. You can change your answer to Apple's prompt in your device's Settings &gt; Privacy &amp; Security &gt; Tracking.</li>
-    </ul>
+      for (const a of links) {
+        const section = sections.find((s) => s.id === a.dataset.section);
+        if (!section) continue;
+        a.addEventListener('click', (event) => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          // Stay at the picker so that people can compare apps.
+          event.preventDefault();
+          history.replaceState(null, '', `#${section.id}`);
+          show(section);
+        });
+      }
+      for (const s of sections) s.addEventListener('beforematch', () => show(s));
 
-    <h2>Data sharing</h2>
-    <p>We do not sell your personal information for money. We share information only with the providers above, to operate the Apps, show ads, and answer messages, or when required by law. To show ads, Google may share data with its advertising partners. Where we ask for your choice about ads, the form lists them.</p>
+      addEventListener('hashchange', () => {
+        const section = fromHash();
+        if (!section) return;
+        show(section);
+        section.scrollIntoView();
+      });
 
-    <h2>Data storage and retention</h2>
-    <p>MCCA Ventures does not operate servers that store user accounts or information that identifies you. The server for Off the Fence stores anonymous votes, as described in <a href="#off-the-fence">its section</a>.</p>
-    <ul>
-      <li>Information on your device stays there until you delete the App or, for a game you play in a web browser, until you clear the browser's data for that page.</li>
-      <li>For Pinochle, Canasta, and Cribbage, statistics and settings in your iCloud account may remain there after you delete the App. Apple stores them in your account, and we cannot see or delete them. To delete your statistics from your iCloud account and your devices, use Statistics &gt; Delete statistics in the game before you delete it.</li>
-      <li>Advertising data is kept by Google under its own retention policies.</li>
-      <li>Anonymous votes in Off the Fence are deleted after about 30 days. Each poll's totals are kept. Because votes are not linked to you, we cannot find or delete yours on request.</li>
-      <li>Data about requests to Cloudflare is kept by Cloudflare under its own retention policies.</li>
-      <li>We keep messages and feedback you send us only as long as we need them to answer you, to improve our Apps, or to meet legal obligations.</li>
-    </ul>
-
-    <h2>Your rights</h2>
-    <p>Depending on your location, you may have the right to access, correct, delete, or receive a copy of personal information about you, to object to or restrict its use, and to withdraw consent at any time. To use these rights, contact <a href="mailto:mccaventures@gmail.com">mccaventures@gmail.com</a>. Because we do not maintain user accounts, we may not be able to match data held by our providers to a particular person.</p>
-
-    <h2>Europe and the United Kingdom</h2>
-    <p>If you are in the European Economic Area, the United Kingdom, or Switzerland:</p>
-    <ul>
-      <li><strong>Legal bases.</strong> We rely on your consent for advertising that needs it. We rely on our legitimate interests to deliver limited ads, prevent fraud, host this website and the content our Apps download, count votes and protect the server that does so, answer your messages, and use the feedback you send us, and on legal obligations where they apply. Withdrawing consent does not affect what happened before.</li>
-      <li><strong>International transfers.</strong> Our providers may process information in the United States and other countries. They describe the safeguards they use in their privacy policies linked above. Google also explains its <a href="https://policies.google.com/privacy/frameworks">legal frameworks for data transfers</a>.</li>
-      <li><strong>Complaints.</strong> You can complain to the data protection authority where you live.</li>
-    </ul>
-
-    <h2>Do Not Track</h2>
-    <p>This website does not track you. Our Apps and this website do not respond to Do Not Track signals.</p>
-
-    <h2>Children's privacy</h2>
-    <p>Our Apps are not directed to children under 13 and we do not knowingly collect personal information from children under 13.</p>
-
-    <h2>Changes</h2>
-    <p>We may update this Privacy Policy from time to time. Changes will be posted on this page with an updated revision date.</p>
-
-    <h2>Contact us</h2>
-    <p>Questions? Email <a href="mailto:mccaventures@gmail.com">mccaventures@gmail.com</a>.</p>
-  </article>
+      show(fromHash() ?? sections[0]);
+    })();
+  </script>
 </BaseLayout>
 
 <style>
-  .policy {
-    max-width: 680px;
-    margin: 0 auto;
-    padding: var(--space-lg) var(--space-md);
-    line-height: 1.7;
+  .page-intro,
+  .all-apps {
+    padding-inline: var(--gutter);
   }
-
+  .page-intro {
+    padding-top: var(--space-page);
+  }
   .updated {
+    margin: 0;
     color: var(--color-text-muted);
-    font-size: 0.9rem;
   }
-
+  .find-app {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    margin-top: 1.75rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: 12px;
+    background: var(--color-tint);
+  }
+  .find-app p {
+    flex: 1 1 280px;
+    max-width: 62ch;
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.45;
+  }
+  .all-apps {
+    padding-block: clamp(2.25rem, 5vw, 3.5rem) clamp(1.5rem, 4vw, 3rem);
+  }
+  h2 {
+    margin: 0;
+    font-size: clamp(1.875rem, 3.4vw, 2.625rem);
+    line-height: 1.1;
+  }
+  .lead {
+    max-width: 68ch;
+    margin: 0.75rem 0 1.75rem;
+    font-size: 1.125rem;
+    line-height: 1.45;
+  }
+  .your-app {
+    padding: clamp(2.25rem, 5vw, 4rem) var(--gutter) 2.75rem;
+    background: var(--color-tint);
+  }
+  .picker {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+    gap: 1.25rem 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .picker a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.625rem;
+    color: inherit;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+  }
+  .picker a:hover {
+    text-decoration: underline;
+  }
+  .picker img,
+  .no-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 22%;
+  }
+  .no-icon {
+    background: var(--color-border);
+  }
+  .picker a[aria-current] img,
+  .picker a[aria-current] .no-icon {
+    box-shadow: 0 0 0 3px var(--color-bg), 0 0 0 6px var(--color-accent);
+  }
+  .table-scroll {
+    overflow-x: auto;
+  }
   table {
     width: 100%;
+    min-width: 560px;
     border-collapse: collapse;
-    margin: 1rem 0;
+    font-size: 0.9375rem;
   }
-
   th,
   td {
-    border: 1px solid var(--color-border);
-    padding: 0.6rem;
+    padding: 0.75rem 1rem 0.75rem 0;
+    border-bottom: 1px solid var(--color-border);
     text-align: left;
     vertical-align: top;
+  }
+  thead th:nth-child(1) {
+    width: 20%;
+  }
+  thead th:nth-child(2) {
+    width: 30%;
   }
 </style>

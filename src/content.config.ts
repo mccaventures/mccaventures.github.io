@@ -9,6 +9,8 @@ const products = defineCollection({
     tagline: z.string(),
     status: z.enum(['live', 'in-development']),
     icon: z.string().nullable().default(null),
+    color: z.string().regex(/^#[0-9a-f]{6}$/i),
+    order: z.number(),
     appStoreUrl: z.string().url().nullable().default(null),
   }),
 });

@@ -1,0 +1,32 @@
+---
+interface Props {
+  id: string;
+  title: string;
+}
+
+const { id, title } = Astro.props;
+---
+<section id={id} class="topic">
+  <h3>{title}</h3>
+  <div class="policy-text"><slot /></div>
+</section>
+
+<style>
+  .topic {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 0.75rem 3rem;
+    padding: 1.75rem 0;
+    border-top: 1px solid var(--color-border);
+  }
+  h3 {
+    margin: 0;
+    font-size: 1.3125rem;
+    line-height: 1.25;
+  }
+  @media (max-width: 800px) {
+    .topic {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

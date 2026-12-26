@@ -1,41 +1,66 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ProductCard from '../components/ProductCard.astro';
-import { getCollection } from 'astro:content';
+import ProductRow from '../components/ProductRow.astro';
+import { getProducts } from '../lib/products';
 
-const products = await getCollection('products');
+const products = await getProducts();
+const anyLive = products.some((product) => product.data.status === 'live');
 ---
 
 <BaseLayout title="Products — MCCA Ventures">
   <section class="products">
-    <h1>Our apps</h1>
-    <div class="grid">
-      {products.map((product) => (
-        <ProductCard
-          name={product.data.name}
-          tagline={product.data.tagline}
-          status={product.data.status}
-          icon={product.data.icon}
-          appStoreUrl={product.data.appStoreUrl}
+    <div class="intro">
+      <h1>Our apps</h1>
+      {!anyLive && <p>Our apps are in development. When one is released, its App Store link appears here.</p>}
+    </div>
+    <ul>
+      {products.map(({ data }) => (
+        <ProductRow
+          name={data.name}
+          tagline={data.tagline}
+          icon={data.icon}
+          appStoreUrl={data.appStoreUrl}
+          showInDevelopment={anyLive && data.status === 'in-development'}
         />
       ))}
-    </div>
+    </ul>
   </section>
 </BaseLayout>
 
 <style>
   .products {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: var(--space-lg) var(--space-md);
+    padding: var(--space-page) var(--gutter);
   }
-  .products h1 {
-    text-align: center;
-    margin-bottom: var(--space-md);
+  .intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem 3rem;
+    margin-bottom: 2.5rem;
   }
-  .grid {
+  h1 {
+    margin: 0;
+  }
+  .intro p {
+    max-width: 38ch;
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+  ul {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: var(--space-md);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 4rem;
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid var(--color-border);
+    list-style: none;
+  }
+  @media (max-width: 760px) {
+    ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>

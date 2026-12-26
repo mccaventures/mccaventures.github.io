@@ -48,12 +48,16 @@ name: App Name
 tagline: One short sentence that says what you do in the app.
 status: in-development
 icon: /assets/icons/<slug>.png
+color: "#rrggbb"
+order: 100
 appStoreUrl: null
 ---
 ```
 
 - Start the tagline with a verb and keep it to about ten words, like the others.
 - The icon is a 384 × 384 PNG, square and without transparency. The page rounds the corners. Use the app's real icon; if there isn't one, draw one in the style of the others and tell the owner it is a stand-in.
+- `color` is the background of the app's privacy section. Use the icon's background color near its bottom edge. The page picks light or dark text to suit it.
+- `order` sets the app's place on the Products page and in the privacy policy's app picker, lowest first. The existing apps go up in tens.
 - For a released app, use `status: live` and its App Store URL.
 
 The Products page picks the file up by itself.
@@ -62,14 +66,19 @@ The Products page picks the file up by itself.
 
 In `src/pages/privacy.astro`:
 
-1. Add `<h2 id="<slug>">App Name</h2>` and its list after the last app's section, before "How we use information". Cover each topic from step 1, including what the app does not do, if that is true. For Google ads, say only whether they may be personalized and whether the app asks to track, then link to `#advertising`. That section covers consent, limited ads and what Google does for every app, so don't repeat it. An app that uses another ad network needs its own wording.
+The page has two parts. **All apps** holds what is true for every app, or for every app of a kind ("Apps that show ads"). **Your app** shows one app's section at a time, chosen with the picker, which is built from the product files.
+
+- Never name an app, or describe something only one app does, under All apps. Put it in that app's section.
+- The policy says that an app's section overrides All apps where they differ, and promises that each section describes everything its app collects beyond the general list and, if it sends anything to our server, what is stored and for how long. So each section must be complete.
+
+1. Add `<AppPolicy id="<slug>" title="App Name" color={colorOf('<slug>')}>` with its list, after the last one in `#app-policies`. If the app shares another app's section, add it to `sharedSections` instead. For data that only this app collects, also say what we use it for, how long it is kept, how to delete it, and the legal basis in Europe. Cover each topic from step 1, including what the app does not do, if that is true. For Google ads, say only whether they may be personalized and whether the app asks to track, then link to `#advertising`. That section covers consent, limited ads and what Google does for every app, so don't repeat it. An app that uses another ad network needs its own wording.
 2. If it is in development, say so and describe the release in the future tense, or describe the test version if people can already use it.
-3. Read the **whole** policy against the new app and fix anything that is no longer true. Check these every time:
+3. Read the **whole** policy against the new app and fix anything that is no longer true. Keep the wording under All apps general. Check these every time:
    - "Information we collect" and "How we use information", including any new host the app contacts
-   - the "Third-party services" table: add new services and add the app to the rows it uses
+   - the "Third-party services" table: add new services, and check that "Used by" still describes the kinds of apps that use each one
    - "Advertising" and "Data sharing", especially if the app has personalized ads or tracking
    - "Data storage and retention", including data that providers keep
-   - "Europe and the United Kingdom": each use of data needs a legal basis
+   - "Europe and the United Kingdom": each use of data needs a legal basis, here or in the app's section
    - "Children's privacy"
 4. Don't change what the policy says about other apps.
 5. Set "Last updated" to today.
@@ -87,7 +96,7 @@ npm run build
 
 Then run `npm run preview` in the background, because it keeps running, and stop it when you finish.
 
-- Open `/products/`, `/privacy/#<slug>` and `/support/#<slug>` at phone width (390 px) and desktop width. Look for a missing icon, sideways scrolling and words run together beside links.
+- Open `/products/`, `/privacy/#<slug>` and `/support/#<slug>` at phone width (390 px) and desktop width. Check that `/privacy/#<slug>` opens the app's section and that its icon in the picker does too. Look for a missing icon, sideways scrolling and words run together beside links.
 - Search for the app's old name if it was renamed: `grep -rn "Old Name" src`.
 
 ## 6. Hand over
