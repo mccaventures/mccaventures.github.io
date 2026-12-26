@@ -20,7 +20,7 @@ An app appears in three places, and they must agree:
 Keep their ids, because other pages may link to them:
 
 - Pinochle, Canasta and Cribbage share one privacy section, `card-games`. Split it only if the games start to differ. If a change affects one game, say which.
-- We Live on an Island uses `island`.
+- Easy Island uses `island`.
 - None of the four has a support section. Add one when you update or release the app.
 
 ## 1. Find out what the app does
