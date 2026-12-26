@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PolicyTopic from '../components/PolicyTopic.astro';
 import AppPolicy from '../components/AppPolicy.astro';
 import { getProducts } from '../lib/products';
+import source from './privacy.astro?raw';
 
 const products = await getProducts();
 
@@ -18,6 +19,13 @@ const picker = products.map(({ id, data }) => ({
   name: data.name.split(' | ')[0],
   icon: data.icon,
 }));
+
+// A picker icon without a section would leave another app's policy on screen.
+for (const { name, section } of picker) {
+  if (!source.includes(`<AppPolicy id="${section}"`)) {
+    throw new Error(`${name} needs an <AppPolicy id="${section}"> in privacy.astro`);
+  }
+}
 
 function colorOf(id: string) {
   const product = products.find((p) => p.id === id);
@@ -38,7 +46,7 @@ function colorOf(id: string) {
 
   <section class="all-apps">
     <h2 id="all-apps">All apps</h2>
-    <p class="lead">This section applies to all of our apps. If the section for your app says something different, that section applies instead.</p>
+    <p class="lead">This section applies to all of our apps and this website. If the section for your app says something different, that section applies instead.</p>
 
     <PolicyTopic id="introduction" title="Introduction">
       <p>This Privacy Policy describes how MCCA Ventures ("we", "us", or "our") handles information in connection with our mobile applications ("Apps") and this website. We are responsible for the processing described here. You can reach us at <a href="mailto:mccaventures@gmail.com">mccaventures@gmail.com</a>.</p>
@@ -66,20 +74,19 @@ function colorOf(id: string) {
 
     <PolicyTopic id="third-party-services" title="Third-party services">
       <p>Not every App uses every service.</p>
-      <div class="table-scroll" tabindex="0" role="region" aria-label="Third-party services">
-        <table>
-          <thead>
-            <tr><th scope="col">Service</th><th scope="col">Used by</th><th scope="col">Purpose</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">Google AdMob</th><td>Apps that show ads</td><td>Advertising and, where required, asking for your consent. See <a href="#advertising">Advertising</a>.</td></tr>
-            <tr><th scope="row">Apple App Store and iCloud</th><td>All Apps; iCloud only in some</td><td>App distribution, In‑App Purchases, and syncing through your own iCloud account. We do not receive or store your payment card information. See <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>.</td></tr>
-            <tr><th scope="row">Cloudflare</th><td>Apps that download content or send data to our server</td><td>Hosting the content that Apps download, and our server. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's Privacy Policy</a>.</td></tr>
-            <tr><th scope="row">Google Gmail</th><td>Messages you send us</td><td>Receiving and answering email. See <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</td></tr>
-            <tr><th scope="row">GitHub Pages</th><td>This website</td><td>Hosting. GitHub may log visitors' IP addresses for security. This website does not use analytics or advertising. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's Privacy Statement</a>.</td></tr>
-          </tbody>
-        </table>
-      </div>
+      {/* The roles keep this a table for screen readers when phones stack its cells. */}
+      <table role="table">
+        <thead role="rowgroup">
+          <tr role="row"><th role="columnheader">Service</th><th role="columnheader">Used by</th><th role="columnheader">Purpose</th></tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th role="rowheader">Google AdMob</th><td role="cell" data-label="Used by">Apps that show ads</td><td role="cell" data-label="Purpose">Advertising and, where required, asking for your consent. See <a href="#advertising">Advertising</a>.</td></tr>
+          <tr role="row"><th role="rowheader">Apple App Store and iCloud</th><td role="cell" data-label="Used by">All Apps; iCloud only in some</td><td role="cell" data-label="Purpose">App distribution, In‑App Purchases, and syncing through your own iCloud account. We do not receive or store your payment card information. See <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>.</td></tr>
+          <tr role="row"><th role="rowheader">Cloudflare</th><td role="cell" data-label="Used by">Apps that download content or send data to our server</td><td role="cell" data-label="Purpose">Hosting the content that Apps download, and our server. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's Privacy Policy</a>.</td></tr>
+          <tr role="row"><th role="rowheader">Google Gmail</th><td role="cell" data-label="Used by">Messages you send us</td><td role="cell" data-label="Purpose">Receiving and answering email. See <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</td></tr>
+          <tr role="row"><th role="rowheader">GitHub Pages</th><td role="cell" data-label="Used by">This website</td><td role="cell" data-label="Purpose">Hosting. GitHub may log visitors' IP addresses for security. This website does not use analytics or advertising. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's Privacy Statement</a>.</td></tr>
+        </tbody>
+      </table>
     </PolicyTopic>
 
     <PolicyTopic id="advertising" title="Advertising">
@@ -101,7 +108,7 @@ function colorOf(id: string) {
     <PolicyTopic id="data-storage-and-retention" title="Data storage and retention">
       <p>MCCA Ventures does not operate servers that store user accounts or information that identifies you. If an App sends anything to our server, its section says what is stored and for how long.</p>
       <ul>
-        <li>Information on your device stays there until you delete the App or, for a game you play in a web browser, until you clear the browser's data for that page.</li>
+        <li>Information on your device stays there until you delete the App.</li>
         <li>Advertising data is kept by Google under its own retention policies.</li>
         <li>Data about requests to Cloudflare is kept by Cloudflare under its own retention policies.</li>
         <li>We keep messages and feedback you send us only as long as we need them to answer you, to improve our Apps, or to meet legal obligations.</li>
@@ -151,6 +158,7 @@ function colorOf(id: string) {
         </li>
       ))}
     </ul>
+    <p class="visually-hidden" id="picker-status" role="status"></p>
   </section>
 
   {/* Without JavaScript, every app's section shows and the picker links jump to it. */}
@@ -182,10 +190,10 @@ function colorOf(id: string) {
     </AppPolicy>
 
     <AppPolicy id="island" title="Easy Island" color={colorOf('island')}>
-      <p>This game is still in development, and its test version runs in your web browser. In this version:</p>
+      <p>This game is still in development. In the current test version:</p>
       <ul>
         <li>It does not include ads, purchases, or third-party analytics or crash reporting services, and it does not send us any information. The service that hosts the test version may log your IP address.</li>
-        <li>Your islands and settings are stored on your device, in your browser.</li>
+        <li>Your islands and settings are stored on your device.</li>
         <li>The game can put together playtest notes: how long you spent on each island, what you built and when in the game, where you stopped, and your answers to a few optional questions. They stay on your device. We see them only if you copy them and send them to us.</li>
       </ul>
     </AppPolicy>
@@ -225,6 +233,7 @@ function colorOf(id: string) {
     (() => {
       const sections = [...document.querySelectorAll('#app-policies > section')];
       const links = [...document.querySelectorAll('.picker a')];
+      const status = document.getElementById('picker-status');
       const fromHash = () => sections.find((s) => s.id === location.hash.slice(1));
 
       function show(section) {
@@ -248,6 +257,7 @@ function colorOf(id: string) {
           event.preventDefault();
           history.replaceState(null, '', `#${section.id}`);
           show(section);
+          status.textContent = `Showing ${section.querySelector('h3').textContent}`;
         });
       }
       for (const s of sections) s.addEventListener('beforematch', () => show(s));
@@ -348,12 +358,8 @@ function colorOf(id: string) {
   .picker a[aria-current] .no-icon {
     box-shadow: 0 0 0 3px var(--color-bg), 0 0 0 6px var(--color-accent);
   }
-  .table-scroll {
-    overflow-x: auto;
-  }
   table {
     width: 100%;
-    min-width: 560px;
     border-collapse: collapse;
     font-size: 0.9375rem;
   }
@@ -369,5 +375,34 @@ function colorOf(id: string) {
   }
   thead th:nth-child(2) {
     width: 30%;
+  }
+  @media screen and (max-width: 600px) {
+    table,
+    tbody,
+    tr,
+    tbody th,
+    td {
+      display: block;
+    }
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    tr {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+    tbody th,
+    td {
+      padding: 0.125rem 0;
+      border: 0;
+    }
+    td::before {
+      content: attr(data-label) ': ';
+      color: var(--color-text-muted);
+    }
   }
 </style>

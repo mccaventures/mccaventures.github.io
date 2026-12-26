@@ -50,5 +50,10 @@ const ink = luminance > 0.18 ? '#0c1a24' : '#ffffff';
       display: block;
       content-visibility: visible;
     }
+    /* Printers leave out backgrounds, so the panel's light text would be too pale. */
+    .panel {
+      background: none !important;
+      color: #000 !important;
+    }
   }
 </style>

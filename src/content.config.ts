@@ -12,6 +12,9 @@ const products = defineCollection({
     color: z.string().regex(/^#[0-9a-f]{6}$/i),
     order: z.number(),
     appStoreUrl: z.string().url().nullable().default(null),
+  }).refine((product) => product.status !== 'live' || product.appStoreUrl, {
+    message: 'A live product needs its appStoreUrl',
+    path: ['appStoreUrl'],
   }),
 });
 

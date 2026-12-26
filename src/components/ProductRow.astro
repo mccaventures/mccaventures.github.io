@@ -16,7 +16,7 @@ const { name, tagline, icon, appStoreUrl, showInDevelopment } = Astro.props;
     <h2>{name}</h2>
     <p>{tagline}</p>
     {appStoreUrl && (
-      <a class="button" href={appStoreUrl} aria-label={`View ${name} on the App Store`}>View on the App Store</a>
+      <a class="button" href={appStoreUrl} aria-label={`View on the App Store: ${name}`}>View on the App Store</a>
     )}
     {showInDevelopment && <p class="status">In development</p>}
   </div>

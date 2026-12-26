@@ -58,7 +58,7 @@ appStoreUrl: null
 - The icon is a 384 × 384 PNG, square and without transparency. The page rounds the corners. Use the app's real icon; if there isn't one, draw one in the style of the others and tell the owner it is a stand-in.
 - `color` is the background of the app's privacy section. Use the icon's background color near its bottom edge. The page picks light or dark text to suit it.
 - `order` sets the app's place on the Products page and in the privacy policy's app picker, lowest first. The existing apps go up in tens.
-- For a released app, use `status: live` and its App Store URL.
+- For a released app, use `status: live` and its App Store URL. The build fails if a live app has no URL.
 
 The Products page picks the file up by itself.
 
@@ -71,7 +71,7 @@ The page has two parts. **All apps** holds what is true for every app, or for ev
 - Never name an app, or describe something only one app does, under All apps. Put it in that app's section.
 - The policy says that an app's section overrides All apps where they differ, and promises that each section describes everything its app collects beyond the general list and, if it sends anything to our server, what is stored and for how long. So each section must be complete.
 
-1. Add `<AppPolicy id="<slug>" title="App Name" color={colorOf('<slug>')}>` with its list, after the last one in `#app-policies`. If the app shares another app's section, add it to `sharedSections` instead. For data that only this app collects, also say what we use it for, how long it is kept, how to delete it, and the legal basis in Europe. Cover each topic from step 1, including what the app does not do, if that is true. For Google ads, say only whether they may be personalized and whether the app asks to track, then link to `#advertising`. That section covers consent, limited ads and what Google does for every app, so don't repeat it. An app that uses another ad network needs its own wording.
+1. Add `<AppPolicy id="<slug>" title="App Name" color={colorOf('<slug>')}>` with its list, after the last one in `#app-policies`. If the app shares another app's section, add it to `sharedSections` instead. The build fails if a product has no section. For data that only this app collects, also say what we use it for, how long it is kept, how to delete it, and the legal basis in Europe. Cover each topic from step 1, including what the app does not do, if that is true. For Google ads, say only whether they may be personalized and whether the app asks to track, then link to `#advertising`. That section covers consent, limited ads and what Google does for every app, so don't repeat it. An app that uses another ad network needs its own wording.
 2. If it is in development, say so and describe the release in the future tense, or describe the test version if people can already use it.
 3. Read the **whole** policy against the new app and fix anything that is no longer true. Keep the wording under All apps general. Check these every time:
    - "Information we collect" and "How we use information", including any new host the app contacts
