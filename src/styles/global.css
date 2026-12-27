@@ -21,7 +21,7 @@
   --font-heading: "Montserrat Variable", "Segoe UI", system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   :root {
     --color-bg: #14181a;
     --color-tint: #1d2b29;

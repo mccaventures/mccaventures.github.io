@@ -21,8 +21,10 @@ const picker = products.map(({ id, data }) => ({
 }));
 
 // A picker icon without a section would leave another app's policy on screen.
+const markup = source.replace(/\{\/\*[\s\S]*?\*\/\}|<!--[\s\S]*?-->/g, '');
+const sectionIds = new Set(Array.from(markup.matchAll(/<AppPolicy\s[^>]*?\bid=["']([^"']+)["']/g), (match) => match[1]));
 for (const { name, section } of picker) {
-  if (!source.includes(`<AppPolicy id="${section}"`)) {
+  if (!sectionIds.has(section)) {
     throw new Error(`${name} needs an <AppPolicy id="${section}"> in privacy.astro`);
   }
 }
