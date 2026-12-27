@@ -21,7 +21,7 @@ Keep their ids, because other pages may link to them:
 
 - Pinochle, Canasta and Cribbage share one privacy section, `card-games`. Split it only if the games start to differ. If a change affects one game, say which.
 - Easy Island uses `island`.
-- None of the four has a support section. Add one when you update or release the app.
+- Pinochle, Canasta and Cribbage have no support section yet. Add one when you update or release the app.
 
 ## 1. Find out what the app does
 
