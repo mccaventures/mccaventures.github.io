@@ -224,13 +224,14 @@ function colorOf(id: string) {
     </AppPolicy>
 
     <AppPolicy id="blackjack-trainer" title="HouseEdge | Blackjack Trainer" color={colorOf('blackjack-trainer')}>
-      <p>This app is still in development. In the current development version:</p>
+      <p>This app is still in development. This section describes the version we are preparing for release.</p>
       <ul>
-        <li>Your statistics, the hands you missed, and your settings are stored on your device and in any device backup you make. They are not sent to us. You can delete your statistics and missed hands in the app under Settings &gt; Reset stats. Deleting the app also deletes its settings.</li>
-        <li>It does not connect to the internet, and it does not include ads, purchases, or third-party analytics or crash reporting services.</li>
+        <li>Your statistics, the hands you missed, your settings, and a count of answers since the last ad are stored on your device and in any device backup you make. They are not sent to us or to Google. You can delete your statistics and missed hands in the app under Settings &gt; Reset stats. Your answer to the ad consent form, if you were asked, is also stored on your device. Deleting the app deletes all of this from your device.</li>
+        <li>It shows ads from Google AdMob, which collects the advertising data described above. The ads are non-personalized, and the app does not ask to track you. See <a href="#advertising">Advertising</a>.</li>
+        <li>It does not include other third-party analytics or crash reporting services. Apple may give us crash reports and usage statistics if you chose to share them with app developers.</li>
         <li>No real or virtual money is involved.</li>
       </ul>
-      <p>We plan to add ads and a purchase that removes them. We will update this section before releasing a version that has them.</p>
+      <p>We plan to add a purchase that removes ads. We will update this section before releasing a version that has it.</p>
     </AppPolicy>
 
     <AppPolicy id="world-explorer" title="World Explorer" color={colorOf('world-explorer')}>
