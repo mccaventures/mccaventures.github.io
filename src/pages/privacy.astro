@@ -38,7 +38,7 @@ function colorOf(id: string) {
 <BaseLayout title="Privacy Policy — MCCA Ventures">
   <div class="page-intro">
     <h1>Privacy policy</h1>
-    <p class="updated">Last updated: December 27, 2026</p>
+    <p class="updated">Last updated: December 28, 2026</p>
 
     <div class="find-app">
       <p>This page starts with what applies to all apps. Privacy details for each app are below that section.</p>
@@ -72,12 +72,13 @@ function colorOf(id: string) {
         <li>Deliver new content and settings to Apps that download them</li>
         <li>Deliver this website, count visits to it, and see how fast it loads</li>
         <li>Answer your messages, and improve our Apps with the feedback you send us</li>
+        <li>Find and fix problems, in Apps that send crash reports</li>
         <li>Comply with legal obligations</li>
       </ul>
     </PolicyTopic>
 
     <PolicyTopic id="third-party-services" title="Third-party services">
-      <p>Not every App uses every service.</p>
+      <p>Not every App uses every service. If an App uses others, its section names them.</p>
       {/* The roles keep this a table for screen readers when phones stack its cells. */}
       <table role="table">
         <thead role="rowgroup">
@@ -114,7 +115,7 @@ function colorOf(id: string) {
     </PolicyTopic>
 
     <PolicyTopic id="data-sharing" title="Data sharing">
-      <p>We do not sell your personal information for money. We share information only with the providers above, to operate the Apps and this website, show ads, and answer messages, or when required by law. To show ads, Google may share data with its advertising partners. Where we ask for your choice about ads, the form lists them.</p>
+      <p>We do not sell your personal information for money. We share information only with the providers above and those named in an App's section, to operate the Apps and this website, show ads, and answer messages, or when required by law. To show ads, Google may share data with its advertising partners. Where we ask for your choice about ads, the form lists them.</p>
     </PolicyTopic>
 
     <PolicyTopic id="data-storage-and-retention" title="Data storage and retention">
@@ -236,7 +237,21 @@ function colorOf(id: string) {
     </AppPolicy>
 
     <AppPolicy id="world-explorer" title="World Explorer" color={colorOf('world-explorer')}>
-      <p>World Explorer has its own <a href="https://world-explorer.app/privacy">privacy policy</a>, which covers its website and its app. It applies to World Explorer instead of this one.</p>
+      <p>World Explorer is a website, <a href="https://world-explorer.app">world-explorer.app</a>, and an app for iPhone and iPad. The app is still in development. This section covers both, and describes the version of the app we are preparing for release.</p>
+      <ul>
+        <li><strong>Map data.</strong> The game builds each city from public map data while you play. The website and the app send the area of the map around the place you are exploring to <a href="https://openfreemap.org">OpenFreeMap</a> (streets and buildings) and to <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a> on Amazon Web Services (hills). They send the coordinates of a landmark you discover to Wikipedia, for a short text about it. This is the place in the game, not where you are. Each service also receives your IP address and a description of your browser or app. Map tiles and elevation are saved on your device for a while, so that places you visit again need fewer requests.</li>
+        <li><strong>Place search.</strong> What you type into place search, and the coordinates of a spot the game needs to name, go to our own server, api.world-explorer.app, which is hosted by Cloudflare. It passes the text, or the coordinates rounded to about 100 m, to Nominatim, a service of the OpenStreetMap Foundation, without saying who asked. It keeps the search and its answer for up to 30 days, but not who asked. It uses your IP address for about a minute to limit how many requests one device can send, and does not log or keep it.</li>
+        <li><strong>Start where I am.</strong> Only if you tap this, and allow it when your browser or iOS asks, the game reads your location once and sends it to our server, which passes it to Nominatim rounded to about 100 m to find the name of the spot. The game does not keep your location, follow it while you play, or send it anywhere else. As with place search, our server may keep the rounded coordinates and the name of the spot for up to 30 days, but not who asked.</li>
+        <li><strong>The website</strong> has no ads, analytics, tracking cookies, or crash reports. It is hosted by GitHub Pages, and loads its font from Google Fonts and its 3D engine from <a href="https://www.jsdelivr.com">jsDelivr</a>. Each of them receives your IP address. The app has the font and the 3D engine built in.</li>
+        <li><strong>Ads.</strong> The app shows ads from Google AdMob, which collects the advertising data described above. Watching an ad for a reward is always optional. Ads may be personalized, and before the first ad the app may ask to track you. If you refuse, the app works the same and Google does not receive your device's advertising identifier. In this app, you change your ad choices under Settings &gt; Privacy options. See <a href="#advertising">Advertising</a>.</li>
+        <li><strong>Crash reports.</strong> When the app crashes, freezes, or hits an error, it sends a report to <a href="https://sentry.io">Sentry</a>, so that we can find and fix the problem. A report says what went wrong and where in the code, your device model, iOS version, app and game version, and graphics setting. It also has a random installation number, which groups reports from the same install, is not connected to you, and is deleted with the app. The app removes coordinates and map areas from reports, and does not add your searches, your progress, your IP address, or anything that identifies you. Reports are on by default. To turn them off, use Settings &gt; Send crash reports.</li>
+        <li><strong>Your progress.</strong> Your passport, coins, builds, homes, and settings are stored on your device, and in the app also in any device backup you make. They are not sent to us. In the app, Sync with iCloud, which is on unless you turn it off in Settings, also keeps a copy of your progress in your own iCloud account. We cannot see it. Deleting the app, or clearing the website's data in your browser, deletes the progress on that device.</li>
+        <li><strong>Files, photos, and links.</strong> Export save writes your progress to a file, and photos you take in the game are saved to your device or, if you allow it, your photo library. Links you share contain the challenge, the place, and the names you typed for a build. They go only where you send them.</li>
+        <li><strong>Purchases.</strong> The app may offer one-time purchases and tips. Apple handles the payment. The app asks the App Store on your device what you own, and does not send this to us. A tip adds a stamp with the date of your first tip to your passport, which is stored with your progress.</li>
+        <li><strong>Europe.</strong> In the European Economic Area, the United Kingdom, and Switzerland, we rely on our legitimate interests to load the map, answer place searches, protect our server, and find and fix crashes, and on your permission to use your location.</li>
+        <li><strong>Policies of these services:</strong> <a href="https://sentry.io/privacy/">Sentry</a>, <a href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap Foundation</a>, <a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy">Wikimedia Foundation</a>, <a href="https://aws.amazon.com/privacy/">Amazon Web Services</a>, <a href="https://developers.google.com/fonts/faq/privacy">Google Fonts</a>, and <a href="https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net">jsDelivr</a>. OpenFreeMap describes its service on <a href="https://openfreemap.org">its website</a>.</li>
+        <li><strong>Questions</strong> about World Explorer can also go to <a href="mailto:privacy@world-explorer.app">privacy@world-explorer.app</a>.</li>
+      </ul>
     </AppPolicy>
 
     <AppPolicy id="anonymous" title="Anonymous" color={colorOf('anonymous')}>
