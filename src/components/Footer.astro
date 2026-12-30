@@ -1,12 +1,10 @@
 ---
 const year = new Date().getFullYear();
-const isPrivacy = Astro.url.pathname.replace(/\/?$/, '/') === '/privacy/';
-const email = isPrivacy ? 'privacy@mccaventures.com' : 'support@mccaventures.com';
 ---
 <footer class="site-footer">
   <span>&copy; {year} MCCA Ventures</span>
   <span class="links">
-    <a href={`mailto:${email}`}>{email}</a>
+    <a href="mailto:info@mccaventures.com">info@mccaventures.com</a>
     <a href="/privacy/">Privacy Policy</a>
   </span>
 </footer>
