@@ -38,7 +38,7 @@ function colorOf(id: string) {
 <BaseLayout title="Privacy Policy — MCCA Ventures">
   <div class="page-intro">
     <h1>Privacy policy</h1>
-    <p class="updated">Last updated: December 28, 2026</p>
+    <p class="updated">Last updated: December 30, 2026</p>
 
     <div class="find-app">
       <p>This page starts with what applies to all apps. Privacy details for each app are below that section.</p>
@@ -242,6 +242,17 @@ function colorOf(id: string) {
 
     <AppPolicy id="anonymous" title="Anonymous" color={colorOf('anonymous')}>
       <p>This app is still in development and is not available yet. It will have its own privacy policy, which we will publish and link here before the app is released.</p>
+    </AppPolicy>
+
+    <AppPolicy id="empire-and-co" title={"Empire & Co."} color={colorOf('empire-and-co')}>
+      <p>Empire &amp; Co. is in development. This section covers the current single-player test version, including builds with Empire Wire and optional ad testing.</p>
+      <ul>
+        <li><strong>Your game.</strong> You can play without an account. Your company name, game progress, challenge results, settings and ad history stay on your device and may be included in device backups. Delete the app to remove its local data. This version has no account sync or online rankings.</li>
+        <li><strong>Empire Wire.</strong> While you play, connected versions periodically download the same public event feed for everyone. The request does not include your company name, game progress, selected city or a player identifier. The game applies events on your device without asking for your location. If you follow a source link, the website you open receives your request.</li>
+        <li><strong>Test ads and purchases.</strong> Test ads are off at launch. If you enable them, the game contacts Google and requests only non-personalized AdMob ads. It does not ask to track you. Where available, use Settings &gt; Store &amp; privacy &gt; Privacy options to change your choices. See <a href="#advertising">Advertising</a>. Apple handles test purchases to remove ads.</li>
+        <li><strong>Downloads.</strong> Cloudflare delivers Empire Wire and the two files that control test ads. After you enable test ads, the game may keep checking those files until you close it, even if you stop ads. Cloudflare receives your IP address and basic technical details and keeps request data under its own retention policies. We rely on our legitimate interests in delivering game updates and managing test ads in the European Economic Area, the United Kingdom and Switzerland.</li>
+        <li>We do not use your game decisions to target ads. This version has no separate gameplay analytics or third-party crash reporting service.</li>
+      </ul>
     </AppPolicy>
   </div>
 
