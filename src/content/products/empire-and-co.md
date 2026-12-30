@@ -1,6 +1,6 @@
 ---
 name: Empire & Co.
-tagline: Open a café, expand into new cities and adapt to real-world events.
+tagline: Turn one storefront into a business empire spanning cities and industries.
 status: in-development
 icon: /assets/icons/empire-and-co.png
 color: "#102e3b"
